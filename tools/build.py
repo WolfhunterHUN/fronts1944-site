@@ -20,9 +20,23 @@ SITE = Path(__file__).resolve().parents[1]
 ROADMAP_SRC = Path(r"C:\Playground\UP\RTS-merge\Docs\roadmap")
 ITCH = "https://comeandgetsome.itch.io/fronts-1944"
 DISCORD = "https://discord.gg/7SDqVMBS3U"  # permanent invite, lands on #welcome
-FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com">\n<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n'
-         '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@400;500;600;700'
-         '&family=Saira+Stencil+One&family=Special+Elite&display=swap">')
+# The fonts are self-hosted (@font-face in assets/chrome.css), so no page links Google Fonts.
+
+# The privacy page names who runs the site (the GDPR "controller"). It is built, and linked in the foot, only once
+# OPERATOR is set; until then the build skips it so a placeholder can never go live. CONTACT must reach Ottó:
+# contact@fronts1944.com is meant to forward through Cloudflare Email Routing.
+OPERATOR = ""
+CONTACT = "contact@fronts1944.com"
+PRIVACY_UPDATED = "28 November 2026"
+
+# Cache stamp on every stylesheet and script link (?v=...). GitHub Pages lets browsers keep files for 10 minutes, so
+# bump this whenever a .css or .js file changes, or a fresh page runs with the old files for a while.
+ASSETS_V = "20261128b"
+STAMPED = re.compile(r'(assets/(?:chrome|site)\.css|assets/(?:motion|advance)\.js)(?:\?v=\w+)?"')
+
+
+def stamp(text):
+    return STAMPED.sub(lambda m: m.group(1) + "?v=" + ASSETS_V + '"', text)
 
 
 # ---------------------------------------------------------------------------------------------- the shared chrome
@@ -45,11 +59,13 @@ def foot(root):
     return ('<footer class="site-foot">\n  <div class="site-wrap">\n    <div class="cols">\n'
             '      <a class="brand" href="%s">FRONTS <span>1944</span></a>\n'
             '      <ul>\n        <li><a href="%s">Play the free demo on itch.io</a></li>\n        <li><a href="%s">Join the testers on Discord</a></li>\n        <li>Steam page: coming soon</li>\n      </ul>\n'
-            '      <ul>\n        <li><a href="%sroadmap/">Roadmap</a></li>\n        <li><a href="%sdevlog/">Devlog</a></li>\n      </ul>\n'
+            '      <ul>\n        <li><a href="%sroadmap/">Roadmap</a></li>\n        <li><a href="%sdevlog/">Devlog</a></li>\n%s      </ul>\n'
             '    </div>\n'
             '    <p class="fine">FRONTS 1944 is made by one developer in Hungary. Pictures marked <i>Concept</i> are generated targets '
             'for the look and are not the game; every other picture is the game\'s own frame.</p>\n'
-            '    <p class="fine">&copy; 2026 FRONTS 1944</p>\n  </div>\n</footer>' % (root or "./", ITCH, DISCORD, root, root))
+            '    <p class="fine">&copy; 2026 FRONTS 1944</p>\n  </div>\n</footer>'
+            % (root or "./", ITCH, DISCORD, root, root,
+               '        <li><a href="%sprivacy/">Privacy</a></li>\n' % root if OPERATOR else ""))
 
 
 def fill(text, name, content):
@@ -60,15 +76,15 @@ def fill(text, name, content):
 
 
 def head(title, desc, root, url, extra=""):
-    return ('<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n'
+    return stamp('<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n'
             '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n'
             '<title>%s</title>\n<meta name="description" content="%s">\n<link rel="canonical" href="https://fronts1944.com/%s">\n'
             '<meta property="og:title" content="%s">\n<meta property="og:description" content="%s">\n'
             '<meta property="og:image" content="https://fronts1944.com/assets/img/social-card.jpg">\n'
             '<meta name="twitter:card" content="summary_large_image">\n'
             '<link rel="icon" href="%sassets/icon-32.png" sizes="32x32">\n<link rel="apple-touch-icon" href="%sassets/icon-180.png">\n'
-            '%s\n<link rel="stylesheet" href="%sassets/chrome.css">\n%s</head>\n'
-            % (html.escape(title), html.escape(desc), url, html.escape(title), html.escape(desc), root, root, FONTS, root, extra))
+            '<link rel="stylesheet" href="%sassets/chrome.css">\n%s</head>\n'
+            % (html.escape(title), html.escape(desc), url, html.escape(title), html.escape(desc), root, root, root, extra))
 
 
 # ---------------------------------------------------------------------------------------------- 1. the roadmap
@@ -158,7 +174,7 @@ def posts():
 
 POST_CSS = """<link rel="stylesheet" href="{r}assets/site.css">
 <style>
-.post {{ max-width: 760px; margin: 0 auto; padding: 48px 0 72px; }}
+.post {{ max-width: 792px; margin: 0 auto; padding-top: 48px; padding-bottom: 72px; }}
 .post h1 {{ font-size: clamp(40px, 7vw, 68px); line-height: .98; margin: 8px 0 18px; }}
 .post .hero {{ margin: 0 0 28px; }}
 .post h2 {{ font-size: clamp(28px, 4.5vw, 38px); margin: 34px 0 10px; }}
@@ -223,12 +239,36 @@ def landing(steps, items):
     t = fill(t, "FOOT", foot(""))
     t = fill(t, "ROADMAP-TALLY", tally(steps))
     t = fill(t, "DEVLOG-LATEST", cards(items[:3], "") if items else "<p>The first dispatch is on its way.</p>")
-    p.write_text(t, encoding="utf-8", newline="\n")
+    p.write_text(stamp(t), encoding="utf-8", newline="\n")
+    nf = SITE / "404.html"  # hand-written, but its stylesheet links carry the stamp too
+    nf.write_text(stamp(nf.read_text(encoding="utf-8")), encoding="utf-8", newline="\n")
     print("landing: refilled")
+
+
+# ---------------------------------------------------------------------------------------------- 4. the privacy page
+def privacy():
+    out = SITE / "privacy"
+    if not OPERATOR:
+        if out.exists():
+            shutil.rmtree(out)
+        print("privacy: SKIPPED - set OPERATOR in tools/build.py to build it")
+        return
+    body = (SITE / "content" / "privacy.html").read_text(encoding="utf-8")
+    body = (body.replace("{operator}", html.escape(OPERATOR)).replace("{contact}", html.escape(CONTACT))
+            .replace("{updated}", PRIVACY_UPDATED))
+    assert "{" not in re.sub(r"<style.*?</style>", "", body, flags=re.S), "unfilled placeholder in content/privacy.html"
+    out.mkdir(exist_ok=True)
+    doc = (head("Privacy – FRONTS 1944", "Who runs fronts1944.com and what happens to data when you visit: no cookies, no tracking.",
+                "../", "privacy/", POST_CSS.format(r="../"))
+           + "<body>\n" + top("../", "privacy") + '\n<main id="main">\n<article class="post wrap">\n' + body.strip()
+           + "\n</article>\n</main>\n" + foot("../") + "\n</body>\n</html>\n")
+    (out / "index.html").write_text(doc, encoding="utf-8", newline="\n")
+    print("privacy: built for %s" % OPERATOR)
 
 
 if __name__ == "__main__":
     steps = roadmap()
     items = posts()
     devlog(items)
+    privacy()
     landing(steps, items)
