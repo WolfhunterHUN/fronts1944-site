@@ -35,6 +35,26 @@
 
   vids.forEach(function (v) { v.muted = true; io.observe(v); });
 
+  // the hero's slate: names the shot on screen. data-cues = [[seconds, "text"], ...], the cut times of the reel
+  // that tools/make_loops.py builds (MONTAGES["hero_cut"]); change both together.
+  var heroVid = document.querySelector(".hero video[data-cues]");
+  var slate = document.querySelector(".hero .slate");
+  if (heroVid && slate) {
+    var cues = [];
+    try { cues = JSON.parse(heroVid.dataset.cues); } catch (e) { /* no slate then */ }
+    var txt = slate.querySelector(".txt"), shown = -1;
+    var tick = function () {
+      var t = heroVid.currentTime, k = 0;
+      for (var i = 0; i < cues.length; i++) if (t >= cues[i][0]) k = i;
+      if (k === shown || !cues.length) return;
+      shown = k;
+      txt.textContent = "Reel " + (k % 8 + 1) + "/8 · " + cues[k][1];
+      txt.classList.remove("typing"); void txt.offsetWidth; txt.classList.add("typing");
+    };
+    heroVid.addEventListener("timeupdate", tick);
+    heroVid.addEventListener("playing", function () { tick(); slate.classList.add("on"); });
+  }
+
   document.addEventListener("visibilitychange", function () {
     if (document.hidden) vids.forEach(function (v) { if (!v.paused) v.pause(); });
     else vids.forEach(function (v) { io.unobserve(v); io.observe(v); });

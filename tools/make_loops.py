@@ -13,6 +13,7 @@ Writes assets/video/loop_<name>.mp4 and assets/img/loop_<name>-md.jpg (800 px) /
 import shutil
 import subprocess
 import sys
+import tempfile
 from pathlib import Path
 
 SITE = Path(__file__).resolve().parents[1]
@@ -24,9 +25,25 @@ IMG = SITE / "assets" / "img"
 
 # name: (source, start s, length s, crossfade s, output width, crf, crop or None)
 # crop is ffmpeg crop=w:h:x:y on the source, before scaling.
+# A MONTAGE source is cut together first (soft cuts between shots), then looped like any other take.
+HERO_CUT = "hero_cut"
+MONTAGES = {
+    # the hero reel, ~24 s: it opens on the paratroopers so it matches the still under it (paratroopers-lg.jpg)
+    HERO_CUT: (0.35, [  # (dissolve s, [(source, start s, length s), ...])
+        (KEY / "KA1_para_wide.mp4",                  5.0, 3.4),   # the chutes open over the river town
+        (KEY / "KA2_column_wide.mp4",                1.8, 3.0),   # a Panther rolls up the road
+        (CAP / "M_F35_strafing_run_16x9.mp4",        4.8, 3.2),   # bombs walk down a street
+        (KEY / "KA3_zrinyi_wide.mp4",                0.0, 2.6),   # the Zrinyi fires
+        (CAP / "M_F25_lightning_16x9.mp4",           0.5, 2.8),   # lightning over the dug-in line
+        (CAP / "M_F31_pontoon_crossing_16x9.mp4",    9.0, 3.0),   # armour crosses the pontoon bridge
+        (CAP / "M_F20_troop_train_16x9.mp4",         6.0, 3.0),   # the troop train
+        (CAP / "M_F37_fortified_collapse_16x9.mp4",  2.5, 3.6),   # the fortified block goes up
+    ]),
+}
+
 LOOPS = {
-    "hero":     (KEY / "KA1_para_wide.mp4",                  2.0,  8.0, 1.0, 1600, 27, None),
-    "hero_sm":  (KEY / "KA1_para_wide.mp4",                  2.0,  8.0, 1.0, 960, 29, None),   # phones
+    "hero":     (HERO_CUT,                                   0.0, None, 0.5, 1600, 29, None),
+    "hero_sm":  (HERO_CUT,                                   0.0, None, 0.5, 960, 30, None),   # phones
     "bombers":  (CAP / "M_F27_carpet_street_16x9.mp4",       6.0, 10.0, 0.8, 768, 29, None),
     "house":    (CAP / "M_F24_house_to_bunker_16x9.mp4",     3.0,  7.0, 0.8, 768, 29, None),
     "train":    (CAP / "M_F20_troop_train_16x9.mp4",         5.5,  6.5, 0.8, 768, 29, None),
@@ -42,8 +59,44 @@ def run(cmd):
     subprocess.run(cmd, check=True)
 
 
+def duration(ffmpeg, path):
+    probe = Path(ffmpeg).with_name("ffprobe" + Path(ffmpeg).suffix)
+    out = subprocess.run([str(probe), "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(path)],
+                         check=True, capture_output=True, text=True).stdout
+    return float(out.strip())
+
+
+_cut_cache = {}
+
+
+def montage(key, ffmpeg):
+    """Cuts a MONTAGES reel to a near-lossless 1600 px intermediate in the temp folder and returns its path."""
+    if key in _cut_cache:
+        return _cut_cache[key]
+    fade, shots = MONTAGES[key]
+    out = Path(tempfile.gettempdir()) / f"fronts_{key}.mp4"
+    args, chains = [], []
+    for i, (src, start, length) in enumerate(shots):
+        args += ["-ss", str(start), "-t", str(length), "-i", str(src)]
+        chains.append(f"[{i}:v]scale=1600:900:force_original_aspect_ratio=increase:flags=lanczos,crop=1600:900,"
+                      f"format=yuv420p,setpts=PTS-STARTPTS,settb=1/30,fps=30[s{i}]")
+    prev, t = "s0", shots[0][2]
+    for i in range(1, len(shots)):
+        t -= fade
+        chains.append(f"[{prev}][s{i}]xfade=transition=fade:duration={fade}:offset={t:.3f}[x{i}]")
+        prev, t = f"x{i}", t + shots[i][2]
+    run([ffmpeg, "-v", "error", "-y", *args, "-filter_complex", ";".join(chains), "-map", f"[{prev}]", "-an",
+         "-c:v", "libx264", "-preset", "fast", "-crf", "14", str(out)])
+    _cut_cache[key] = out
+    return out
+
+
 def make(name, ffmpeg):
     src, start, length, fade, width, crf, crop = LOOPS[name]
+    if src in MONTAGES:
+        src = montage(src, ffmpeg)
+    if length is None:
+        length = duration(ffmpeg, src) - start
     pre = (f"crop={crop}," if crop else "") + f"scale={width}:-2:flags=lanczos,fps=30,format=yuv420p"
     # main = clip[fade..length]; its last `fade` seconds dissolve into head = clip[0..fade],
     # so the loop ends on clip[fade], exactly where it restarts.
