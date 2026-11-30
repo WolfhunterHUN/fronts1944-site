@@ -27,7 +27,12 @@ DISCORD = "https://discord.gg/7SDqVMBS3U"  # permanent invite, lands on #welcome
 # contact@fronts1944.com is meant to forward through Cloudflare Email Routing.
 OPERATOR = ""
 CONTACT = "contact@fronts1944.com"
-PRIVACY_UPDATED = "28 November 2026"
+
+# Cloudflare Web Analytics (2026-11-30, Ottó): cookieless visit counting. The site token is public (it is in every
+# page); its numbers are read back by the Shorts Engine (`python -m engine stats`) for the stats dashboard. Empty = no
+# beacon on any page. The privacy page (content/privacy.html) describes it; change both together.
+CF_BEACON_TOKEN = "ff51d818e7234ed8af09445e21117fa3"
+PRIVACY_UPDATED = "30 November 2026"
 
 # Cache stamp on every stylesheet and script link (?v=...). GitHub Pages lets browsers keep files for 10 minutes, so
 # bump this whenever a .css or .js file changes, or a fresh page runs with the old files for a while.
@@ -63,9 +68,17 @@ def foot(root):
             '    </div>\n'
             '    <p class="fine">FRONTS 1944 is made by one developer in Hungary. Pictures marked <i>Concept</i> are generated targets '
             'for the look and are not the game; every other picture is the game\'s own frame.</p>\n'
-            '    <p class="fine">&copy; 2026 FRONTS 1944</p>\n  </div>\n</footer>'
+            '    <p class="fine">&copy; 2026 FRONTS 1944</p>\n  </div>\n</footer>%s'
             % (root or "./", ITCH, DISCORD, root, root,
-               '        <li><a href="%sprivacy/">Privacy</a></li>\n' % root if OPERATOR else ""))
+               '        <li><a href="%sprivacy/">Privacy</a></li>\n' % root if OPERATOR else "", beacon()))
+
+
+def beacon():
+    """Cloudflare Web Analytics' script, after the foot of every built page (nothing when CF_BEACON_TOKEN is empty)."""
+    if not CF_BEACON_TOKEN:
+        return ""
+    return ('\n<script defer src="https://static.cloudflareinsights.com/beacon.min.js" '
+            'data-cf-beacon=\'{"token": "%s"}\'></script>' % CF_BEACON_TOKEN)
 
 
 def fill(text, name, content):
