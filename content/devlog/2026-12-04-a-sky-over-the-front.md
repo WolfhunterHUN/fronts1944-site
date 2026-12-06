@@ -80,4 +80,4 @@ The sky is the most visible change, but it's only one of many since the last pos
 
 ## When you can play it
 
-None of this is in the [free demo on itch.io](https://comeandgetsome.itch.io/fronts-1944) yet, which is an earlier version. It all comes with the next release. Test builds will be announced first in the [Discord](https://discord.gg/7SDqVMBS3U), which is also the place to report what you think of the clouds.
+It all comes with the next public release. Test builds will be announced first in the [Discord](https://discord.gg/7SDqVMBS3U), which is also the place to report what you think of the clouds.

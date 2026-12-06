@@ -15,11 +15,11 @@ The [roadmap](../../roadmap/) is an operations map of the whole project: every s
 The plan, in order:
 
 - **A Steam store page**, so the full game can be wishlisted.
-- **A free demo on Steam**, beside the one on itch.io.
+- **A free demo on Steam**.
 - **Open playtests** of the real game through Steam Playtest, so testing happens on the same platform players will use.
 - **Steam Next Fest** with the demo, and then **the big launch**.
 
-Until the Steam page is up, the [free demo on itch.io](https://comeandgetsome.itch.io/fronts-1944) is the place to play. It is an earlier version: the next public release brings the new nations and the Pacific with it.
+The next public release brings the new nations and the Pacific with it.
 
 ![A Hungarian Zrinyi II assault gun fires its 105 mm.](assets/img/zrinyi-lg.jpg)
 
