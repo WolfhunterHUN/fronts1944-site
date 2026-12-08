@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Seventeen notes from one evening – FRONTS 1944 devlog</title>
+<meta name="description" content="An online playtest evening left a list of seventeen points. Ten are fixed, command strength now moves only by objectives, the vehicles grew, and the stations got a real train.">
+<link rel="canonical" href="https://fronts1944.com/devlog/2026-12-08-seventeen-notes-from-one-evening/">
+<meta property="og:title" content="Seventeen notes from one evening – FRONTS 1944 devlog">
+<meta property="og:description" content="An online playtest evening left a list of seventeen points. Ten are fixed, command strength now moves only by objectives, the vehicles grew, and the stations got a real train.">
+<meta property="og:image" content="https://fronts1944.com/assets/img/social-card.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../assets/icon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/chrome.css?v=20261128b">
+<link rel="stylesheet" href="../../assets/site.css?v=20261128b">
+<style>
+.post { max-width: 792px; margin: 0 auto; padding-top: 48px; padding-bottom: 72px; }
+.post h1 { font-size: clamp(40px, 7vw, 68px); line-height: .98; margin: 8px 0 18px; }
+.post .hero { margin: 0 0 28px; }
+.post h2 { font-size: clamp(28px, 4.5vw, 38px); margin: 34px 0 10px; }
+.post h3 { margin: 26px 0 6px; }
+.post p, .post li { font-size: 19px; }
+.post ul { padding-left: 22px; display: grid; gap: 6px; }
+.post li::marker { color: var(--olive); }
+.post figure { margin: 26px 0; }
+.post figure img { border: 2px solid var(--ink); box-shadow: 5px 6px 0 var(--shade); width: 100%; height: auto; }
+.post figcaption { font: 400 13px/1.4 var(--type); color: var(--ink-soft); margin-top: 10px; letter-spacing: .03em; }
+.post a { color: var(--own); }
+.back { font: 600 15px/1 var(--body); letter-spacing: .08em; text-transform: uppercase; }
+.posts { display: grid; gap: 22px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); margin-top: 26px; }
+.posts a.card { text-decoration: none; color: inherit; display: block; }
+.posts .when { font: 400 13px/1 var(--type); letter-spacing: .08em; color: var(--ink-soft); }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<header class="site-top">
+  <div class="site-wrap">
+    <a class="brand" href="../../">FRONTS <span>1944</span></a>
+    <nav class="nav" aria-label="Site">
+      <a href="../../#game" class="wide">The game</a>
+      <a href="../../roadmap/">Roadmap</a>
+      <a href="../../devlog/" aria-current="page">Devlog</a>
+      <a href="https://discord.gg/7SDqVMBS3U" class="play">Discord</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<article class="post wrap">
+<a class="back" href="../">&larr; All posts</a>
+<div class="eyebrow" style="margin-top:22px">Devlog &middot; 8 December 2026</div>
+<h1>Seventeen notes from one evening</h1>
+<figure class="hero"><img src="../../assets/img/train_black-lg.jpg" alt=""></figure>
+<p>On Sunday evening, 6 December, a test build was played online by the developer and friends. By the end of the night there was a list of seventeen points: orders that were not obeyed, things you could not see, a rule that felt wrong, and features the game should simply have. This post is about what happened to that list in the two days since.</p>
+<p>Ten of the seventeen could be fixed at once, and they are fixed in the current test build. The other seven are bigger wishes. They are at the end of the post.</p>
+<h2>Orders that are obeyed</h2>
+<p><b>Tanks advance while they fight.</b> The first note of the list: a tank does not move forward when it is ordered to while it is fighting. A tank that met enemy armour about as strong as itself halted a second after every order to advance, and the player's order did not overrule that. Now a tank you send forward drives to the point and shoots on the move. If it cannot go, the ticker says why: tracks knocked out, no way there, or something in the way. In the staged test the old rule moved the tank 2.6 metres and left it standing for 44 seconds. With the fix it reached its point in 16 seconds.</p>
+<p><b>Any engineer can finish the job.</b> A work whose builders were pulled away could not be taken up again, and after 90 seconds it was gone. Now any engineer squad of your side, an ally's too, can be sent to a half-built work with a right-click. They carry on from where it stopped, and nothing is paid twice. Two squads on one work build it faster.</p>
+<p><b>Nobody shows his back to the enemy.</b> A squad sent to a wall, a hedge or a trench could end up on the enemy's side of its own cover. Men now take the sheltered side, and those without a target turn to face the enemy their squad knows of.</p>
+<p><b>Name the wall.</b> In a house, right-click the wall you want held. "Watch this wall" is the first row of the menu, and the men fill that wall's windows. "Move here" inside the house no longer walks them out of the door.</p>
+<figure><img src="../../assets/img/wall_named-lg.jpg" alt="A squad holds the wall it was told to hold. The green bar marks the named wall." loading="lazy"><figcaption>A squad holds the wall it was told to hold. The green bar marks the named wall.</figcaption></figure>
+<h2>Things you can now see</h2>
+<p><b>Trees fade over your men.</b> A tree crown thins to a faint screen where it covers your own units, an ally's, or an enemy your side can see at that moment. A small circle under the mouse pointer clears as well. An enemy you cannot see never makes a crown fade, so a wood still hides what it hid before. The cost was measured, and it is smaller than the difference between two runs of the same scene. Settings &gt; Trees brings the solid crowns back.</p>
+<figure><img src="../../assets/img/trees_fade_ba-lg.jpg" alt="The same squad under the same tree, before and after." loading="lazy"><figcaption>The same squad under the same tree, before and after.</figcaption></figure>
+<p><b>Boards fold away.</b> AIR COMMAND and NAVY fold to a small tab at the edge of the screen. Folded, the air tab still shows how many planes are ready.</p>
+<p><b>Tooltips say what things are worth.</b> Point at a resource in the top bar to see what you earn a minute and from where. Point at an objective or your HQ to see what it gives. The Pack up button on an HQ now says what packing up does, and the award cards in the battle report keep their text inside the card.</p>
+<h2>Command strength belongs to the objectives</h2>
+<p>This is the biggest change, and it came from the most pointed note of the evening: "we won but the enemy held more points".</p>
+<p>Until now every loss cost its side command strength: a man 1, a gun 6, a vehicle 12, an HQ 50. A side could hold more of the map and still run dry first. That is gone. <b>No loss costs command strength any more</b>: not a man, a tank, an aircraft, a supply train or an HQ. The bar falls only for the side that holds fewer objectives, and when both hold the same number, nobody loses anything.</p>
+<p>One test battle was replayed under both rules, the same battle move for move. Under the old rule the side that held more objectives lost 179 of its 1,000. Under the new rule it lost 1. The other side lost 403 where it had lost 588.</p>
+<p><b>Annihilation now means it.</b> That mode has no objectives to drain the bar, so until now it was decided by a count of losses. Now it ends only when one side has no units and no HQ left. In a ten-minute test battle 262 kills were counted and neither bar moved.</p>
+<p>Two things are open. Battles are bound to last longer now, and nobody has measured by how much. And an Annihilation battle can drag on while one last squad hides. Both are on the list.</p>
+<h2>Bigger vehicles</h2>
+<p>Beside the infantry figures the vehicles looked small, the scout cars most of all. Every land vehicle and towed gun is now 18 % bigger, in the picture and in the battle. The men, the aircraft, the ships and the buildings are as they were.</p>
+<figure><img src="../../assets/img/size_ba-lg.jpg" alt="The same Sherman on the same road from the same camera: the old size above, the new below." loading="lazy"><figcaption>The same Sherman on the same road from the same camera: the old size above, the new below.</figcaption></figure>
+<p>It has a price, and that is not paid off yet. Bigger hulls catch on more. Over 22 test battles, vehicles stopped to untangle themselves 44 times, against 24 before, and hulls stood in house walls for 370 seconds in all, against 137. Nothing got stuck for good. Clearing that up is the next job on the vehicle rules.</p>
+<h2>A train worth waiting for</h2>
+<p>The supply train was a simple one, and the boxes at the stations were small. Both were redrawn as concept art and then built as models. The train is now a green tank engine for the Allied sides or a black wartime engine for the Axis, with a flat wagon, an ammunition van and a troop coach. At the stations and depots there are large army crates and fuel drums. The black engine is the picture at the top of this post.</p>
+<figure><img src="../../assets/img/train_green-lg.jpg" alt="The Allied engine in green." loading="lazy"><figcaption>The Allied engine in green.</figcaption></figure>
+<figure><img src="../../assets/img/station_crates-lg.jpg" alt="Large crates and fuel drums on the platform." loading="lazy"><figcaption>Large crates and fuel drums on the platform.</figcaption></figure>
+<h2>Marks that fit, and a low view</h2>
+<p>The marks on the ground were made for the old cube units. A soldier now leaves left and right boot prints instead of one square print. A tank leaves two treaded bands exactly under its own tracks, and they follow it round a curve. Armoured cars, lorries and towed guns leave tyre lines under their wheels. All 113 vehicle and gun models were measured for it.</p>
+<figure><img src="../../assets/img/track_marks-lg.jpg" alt="A Sherman turns in the snow. The bands sit under its tracks and follow the curve." loading="lazy"><figcaption>A Sherman turns in the snow. The bands sit under its tracks and follow the curve.</figcaption></figure>
+<p>There is also a <b>low view</b> to try. Zoom in past the closest zoom, or press Home, and the camera drops down to look across the battlefield to the horizon. Selecting and ordering work as usual. It is a try-out: say in the Discord whether it should stay.</p>
+<figure><img src="../../assets/img/low_view-lg.jpg" alt="The low view: across a village and its river to the horizon." loading="lazy"><figcaption>The low view: across a village and its river to the horizon.</figcaption></figure>
+<h2>How it was checked</h2>
+<ul><li><b>The same 22 test battles, before and after.</b> The fixes and the new vehicle size were each run through them, and the numbers in this post come from there.</li><li><b>Nothing else moved.</b> With the new rules switched off, the newest build replays the battles of the build before it move for move.</li><li><b>Two copies play together.</b> A host and a guest of the newest build fought two battles against each other and compared their state once a second: 701 checks, all equal, and the same command strength on both screens.</li><li><b>All 210 models load</b> in the build that was handed to the testers.</li></ul>
+<p>Still to try on the newest build: team games and the online lobby.</p>
+<h2>The seven that are left</h2>
+<ul><li><b>A fuller battle report</b>: figures for each player, with how they spent their resources, and totals for fun, such as buildings destroyed and the casualties of both sides.</li><li><b>A short fall back</b>: out of the fire, not all the way to the HQ.</li><li><b>One Replenish button</b> that sends a squad to heal, fill its ammunition and take replacements.</li><li><b>Wounded men treated on the spot</b> instead of being sent back.</li><li><b>Several airfields, and maps two to three times the largest of today.</b></li><li><b>A real island sea for the Pacific</b>: islands in a large sea, with battleships, aircraft and land units.</li><li><b>Authentic place names.</b> The note was blunt: an objective called "Church" where no church stands breaks the spell. Places should mean something.</li></ul>
+<p>Proposals for all seven are being written now. Which comes first is partly up to the testers.</p>
+<h2>When you can play it</h2>
+<p>It all comes with the next public release. Test builds are announced first in the <a href="https://discord.gg/7SDqVMBS3U">Discord</a>, which is also the place to say which of the seven you want first.</p>
+</article>
+</main>
+<footer class="site-foot">
+  <div class="site-wrap">
+    <div class="cols">
+      <a class="brand" href="../../">FRONTS <span>1944</span></a>
+      <ul>
+        <li><a href="https://discord.gg/7SDqVMBS3U">Join the testers on Discord</a></li>
+        <li>Steam page: coming soon</li>
+      </ul>
+      <ul>
+        <li><a href="../../roadmap/">Roadmap</a></li>
+        <li><a href="../../devlog/">Devlog</a></li>
+      </ul>
+    </div>
+    <p class="fine">FRONTS 1944 is made by one developer in Hungary. Pictures marked <i>Concept</i> are generated targets for the look and are not the game; every other picture is the game's own frame.</p>
+    <p class="fine">&copy; 2026 FRONTS 1944</p>
+  </div>
+</footer>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "ff51d818e7234ed8af09445e21117fa3"}'></script>
+</body>
+</html>
