@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Leave the hole where it is – FRONTS 1944 devlog</title>
+<meta name="description" content="Tanks can dig in hull down, and the scrape they leave behind now stays on the battlefield for anyone to use. Also new: turning on the spot, ranges at the press of a key, and men in houses who keep to their windows.">
+<link rel="canonical" href="https://fronts1944.com/devlog/2026-12-16-leave-the-hole-where-it-is/">
+<meta property="og:title" content="Leave the hole where it is – FRONTS 1944 devlog">
+<meta property="og:description" content="Tanks can dig in hull down, and the scrape they leave behind now stays on the battlefield for anyone to use. Also new: turning on the spot, ranges at the press of a key, and men in houses who keep to their windows.">
+<meta property="og:image" content="https://fronts1944.com/assets/img/social-card.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../assets/icon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/chrome.css?v=20261128b">
+<link rel="stylesheet" href="../../assets/site.css?v=20261128b">
+<style>
+.post { max-width: 792px; margin: 0 auto; padding-top: 48px; padding-bottom: 72px; }
+.post h1 { font-size: clamp(40px, 7vw, 68px); line-height: .98; margin: 8px 0 18px; }
+.post .hero { margin: 0 0 28px; }
+.post h2 { font-size: clamp(28px, 4.5vw, 38px); margin: 34px 0 10px; }
+.post h3 { margin: 26px 0 6px; }
+.post p, .post li { font-size: 19px; }
+.post ul { padding-left: 22px; display: grid; gap: 6px; }
+.post li::marker { color: var(--olive); }
+.post figure { margin: 26px 0; }
+.post figure img { border: 2px solid var(--ink); box-shadow: 5px 6px 0 var(--shade); width: 100%; height: auto; }
+.post figcaption { font: 400 13px/1.4 var(--type); color: var(--ink-soft); margin-top: 10px; letter-spacing: .03em; }
+.post a { color: var(--own); }
+.back { font: 600 15px/1 var(--body); letter-spacing: .08em; text-transform: uppercase; }
+.posts { display: grid; gap: 22px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); margin-top: 26px; }
+.posts a.card { text-decoration: none; color: inherit; display: block; }
+.posts .when { font: 400 13px/1 var(--type); letter-spacing: .08em; color: var(--ink-soft); }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<header class="site-top">
+  <div class="site-wrap">
+    <a class="brand" href="../../">FRONTS <span>1944</span></a>
+    <nav class="nav" aria-label="Site">
+      <a href="../../#game" class="wide">The game</a>
+      <a href="../../roadmap/">Roadmap</a>
+      <a href="../../devlog/" aria-current="page">Devlog</a>
+      <a href="https://discord.gg/7SDqVMBS3U" class="play">Discord</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<article class="post wrap">
+<a class="back" href="../">&larr; All posts</a>
+<div class="eyebrow" style="margin-top:22px">Devlog &middot; 16 December 2026</div>
+<h1>Leave the hole where it is</h1>
+<figure class="hero"><img src="../../assets/img/dug_in-lg.jpg" alt=""></figure>
+<p>The last post was about seventeen notes from one evening. Since then most of the work has gone into one question: how does a tank hold a position?</p>
+<h2>Digging in</h2>
+<p>Select a tank or another armoured vehicle and press <b>V</b>. The crew digs for 30 seconds, longer under fire, and then the vehicle stands <b>hull down</b>: a horseshoe of earth in front and at both sides, the gun just over the top, the back open.</p>
+<ul><li><b>From the front</b>, 7 of 10 hits strike the earth instead of the tank. For a vehicle without a turret it is 6 of 10.</li><li><b>From the sides</b>, half of them.</li><li><b>From behind</b>, nothing is stopped. The same goes for aircraft, artillery and infantry that gets within 15 metres.</li></ul>
+<p>The price is that it cannot move. Press V again, or give it a move order, and it needs 10 seconds to get out.</p>
+<h2>The hole stays</h2>
+<p>In the first version the earth vanished as soon as the tank had left. That looked wrong, and it raised a better question: why not leave the hole where it is, so that others can use it?</p>
+<p>Now it stays for the rest of the battle. The tank backs straight out of the open rear, and the empty scrape and its mound remain. Men and vehicles go round the mound. Nobody walks or drives through it.</p>
+<figure><img src="../../assets/img/backing_out-lg.jpg" alt="A Sherman half way out. It backs out of the open rear, and the mound stays." loading="lazy"><figcaption>A Sherman half way out. It backs out of the open rear, and the mound stays.</figcaption></figure>
+<p>A position that lasts is worth something, so digging one now costs 5 supplies, the price of a foxhole.</p>
+<figure><img src="../../assets/img/round_the_scrape-lg.jpg" alt="The empty scrape is an obstacle. A squad and a tank were ordered straight across it and went round." loading="lazy"><figcaption>The empty scrape is an obstacle. A squad and a tank were ordered straight across it and went round.</figcaption></figure>
+<h2>Anyone can use it</h2>
+<p><b>Another tank.</b> Press V within 8 metres of an empty scrape and the vehicle takes it instead of digging its own. It drives round behind it, rolls in, and is hull down after 10 seconds. That costs nothing. The tank at the top of this post sits in a scrape that another one dug.</p>
+<p><b>Infantry.</b> A squad in an empty scrape has cover as behind a low sandbag wall.</p>
+<p><b>The enemy.</b> A scrape belongs to nobody. Against other players, a position you give up may have somebody else sitting in it the next time you look.</p>
+<p><b>Nobody at all.</b> If that worries you, shell it. An empty scrape is as strong as a trench: about seven hits from a 75 mm gun or three 250 kg bombs flatten it.</p>
+<figure><img src="../../assets/img/squad_in_scrape-lg.jpg" alt="A rifle squad uses the scrape a tank left behind." loading="lazy"><figcaption>A rifle squad uses the scrape a tank left behind.</figcaption></figure>
+<h2>Face this way</h2>
+<p>Units can now <b>turn on the spot</b>. Alt and a right-click on the ground, or Z with the pointer there, and they face that point from where they stand. A tank shows its front armour to the road you are worried about, and a squad shifts to the sheltered side of its wall.</p>
+<h2>How far can they reach?</h2>
+<p>Hold <b>R</b> with units selected, and the ground shows it: rings for rifles, machine guns and tank guns, for anti-aircraft fire, for the shortest and longest range of a howitzer, and for how far the unit sees, each with its distance in metres. With infantry selected, two pink outlines show how far a hand grenade goes in the open and how far into a house. Let go, and the map is clean again.</p>
+<figure><img src="../../assets/img/ranges-lg.jpg" alt="R held down, with a rifle squad and a Sherman selected." loading="lazy"><figcaption>R held down, with a rifle squad and a Sherman selected.</figcaption></figure>
+<h2>Men who hold their windows</h2>
+<p>A squad in a house used to step back from the windows when it was badly outnumbered. Then it sat in the middle of the building and did not fire, and an order to hold a wall changed nothing. That is fixed. The men leave the windows only while an enemy squad is really coming at their door, and a wall you name is held.</p>
+<p>It makes houses harder to take. In a small test, two squads that stormed a held house still took it every time, but they lost more men and needed longer. Whether that feels right is a question for the testers.</p>
+<h2>Smaller things</h2>
+<ul><li>Vehicles no longer dig in on station platforms or where the trains run.</li><li>Two vehicles dug in side by side keep their mounds apart.</li><li>Old track marks, grass and bushes no longer show inside a fresh scrape.</li><li>A vehicle knocked out where you could not see it now leaves its wreck on your screen, and a tank knocked out while dug in stays down in its scrape.</li></ul>
+<h2>What is still open</h2>
+<ul><li><b>The computer does not dig in yet.</b> For now this is a tool for players.</li><li><b>A tank needs room behind it to back out.</b> Without it, the tank climbs out on the spot and the scrape is gone. In a tight village that can happen often.</li><li><b>Men sitting in a scrape are slow to make room.</b> When a tank drove into a scrape with riflemen in it, one of our tests caught some of them standing inside the hull for a moment.</li><li><b>A player who joins a running battle</b> does not see the scrapes that were left before they came.</li><li><b>The numbers are first numbers</b>: 30 seconds, 10 seconds, 7 of 10, 5 supplies.</li></ul>
+<h2>When you can play it</h2>
+<p>All of this is in the new test build, which will be posted in the <a href="https://discord.gg/7SDqVMBS3U">Discord</a>. That is also the place to say whether a hole in the ground is worth 5 supplies.</p>
+</article>
+</main>
+<footer class="site-foot">
+  <div class="site-wrap">
+    <div class="cols">
+      <a class="brand" href="../../">FRONTS <span>1944</span></a>
+      <ul>
+        <li><a href="https://discord.gg/7SDqVMBS3U">Join the testers on Discord</a></li>
+        <li>Steam page: coming soon</li>
+      </ul>
+      <ul>
+        <li><a href="../../roadmap/">Roadmap</a></li>
+        <li><a href="../../devlog/">Devlog</a></li>
+      </ul>
+    </div>
+    <p class="fine">FRONTS 1944 is made by one developer in Hungary. Pictures marked <i>Concept</i> are generated targets for the look and are not the game; every other picture is the game's own frame.</p>
+    <p class="fine">&copy; 2026 FRONTS 1944</p>
+  </div>
+</footer>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "ff51d818e7234ed8af09445e21117fa3"}'></script>
+</body>
+</html>
