@@ -266,7 +266,7 @@ def landing(steps, items):
 # Each is a copy of the landing page, not a redirect (a page that leaves at once may never send its beacon), with
 # <base href="/"> so its relative links still work, same-page anchors kept on the same page, and noindex (the canonical
 # already points at /). The Shorts Engine counts their visits per platform (`python -m engine stats`).
-SOURCES = {"yt": "YouTube", "ig": "Instagram", "tt": "TikTok"}
+SOURCES = {"yt": "YouTube", "ig": "Instagram", "tt": "TikTok", "fb": "Facebook"}
 
 
 def landings():
