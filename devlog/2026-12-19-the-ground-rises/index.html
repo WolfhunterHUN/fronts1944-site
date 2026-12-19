@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The ground rises – FRONTS 1944 devlog</title>
+<meta name="description" content="The battlefield is getting real hills. The first try was thrown away, the new land is built and drawn in the game, and a first test build with hills is being put together. Also: a fix for the online battle nobody could rejoin, and seven entrenching tools.">
+<link rel="canonical" href="https://fronts1944.com/devlog/2026-12-19-the-ground-rises/">
+<meta property="og:title" content="The ground rises – FRONTS 1944 devlog">
+<meta property="og:description" content="The battlefield is getting real hills. The first try was thrown away, the new land is built and drawn in the game, and a first test build with hills is being put together. Also: a fix for the online battle nobody could rejoin, and seven entrenching tools.">
+<meta property="og:image" content="https://fronts1944.com/assets/img/social-card.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../assets/icon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/chrome.css?v=20261128b">
+<link rel="stylesheet" href="../../assets/site.css?v=20261128b">
+<style>
+.post { max-width: 792px; margin: 0 auto; padding-top: 48px; padding-bottom: 72px; }
+.post h1 { font-size: clamp(40px, 7vw, 68px); line-height: .98; margin: 8px 0 18px; }
+.post .hero { margin: 0 0 28px; }
+.post h2 { font-size: clamp(28px, 4.5vw, 38px); margin: 34px 0 10px; }
+.post h3 { margin: 26px 0 6px; }
+.post p, .post li { font-size: 19px; }
+.post ul { padding-left: 22px; display: grid; gap: 6px; }
+.post li::marker { color: var(--olive); }
+.post figure { margin: 26px 0; }
+.post figure img { border: 2px solid var(--ink); box-shadow: 5px 6px 0 var(--shade); width: 100%; height: auto; }
+.post figcaption { font: 400 13px/1.4 var(--type); color: var(--ink-soft); margin-top: 10px; letter-spacing: .03em; }
+.post a { color: var(--own); }
+.back { font: 600 15px/1 var(--body); letter-spacing: .08em; text-transform: uppercase; }
+.posts { display: grid; gap: 22px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); margin-top: 26px; }
+.posts a.card { text-decoration: none; color: inherit; display: block; }
+.posts .when { font: 400 13px/1 var(--type); letter-spacing: .08em; color: var(--ink-soft); }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<header class="site-top">
+  <div class="site-wrap">
+    <a class="brand" href="../../">FRONTS <span>1944</span></a>
+    <nav class="nav" aria-label="Site">
+      <a href="../../#game" class="wide">The game</a>
+      <a href="../../roadmap/">Roadmap</a>
+      <a href="../../devlog/" aria-current="page">Devlog</a>
+      <a href="https://discord.gg/7SDqVMBS3U" class="play">Discord</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<article class="post wrap">
+<a class="back" href="../">&larr; All posts</a>
+<div class="eyebrow" style="margin-top:22px">Devlog &middot; 19 December 2026</div>
+<h1>The ground rises</h1>
+<figure class="hero"><img src="../../assets/img/hills_low_view-lg.jpg" alt=""></figure>
+<p>The last post ended with a hole in the ground. This one is about the ground itself. Until now every map in FRONTS 1944 has been flat as a table, and that is changing.</p>
+<p>The picture at the top is the game's own frame from the low view: a hill above a river valley. It is work in progress. The houses are hidden in these pictures, because they are not fitted to the slopes yet, and a few trees are still drawn half see-through. More on that below.</p>
+<h2>First, two test builds</h2>
+<p><b>Test build 12</b> (17 December) fixed two faults that testers met in build 11. Men could end up standing inside a tank that drove into their scrape, and a squad told to turn did not always look the way it was told. It was played online the same evening.</p>
+<p><b>That evening one online battle dropped, and nobody could get back in.</b> The cause is found: the connection of the player who hosted the battle to our relay server was cut, and the room closed with it. The game's half of the fix is built and is in <b>test build 13</b> (18 December). The other half is an update of the online lobby, and that is not live yet. Until it is, the fix is not complete.</p>
+<h2>The first try at hills, thrown away</h2>
+<p>The first idea was small: keep the map flat and stand solid ridges on it that nobody climbs. It was built, and in the game it looked like this:</p>
+<figure><img src="../../assets/img/ridges_dropped-lg.jpg" alt="The first try, dropped the same day: a ridge as a row of grey blocks on a flat map." loading="lazy"><figcaption>The first try, dropped the same day: a ridge as a row of grey blocks on a flat map.</figcaption></figure>
+<p>Unnatural, and frankly ugly. It was dropped the same day.</p>
+<h2>The new direction: the whole map is land</h2>
+<p>Instead, the whole battlefield becomes real terrain. Before any code, concept pictures were made of what it should look like:</p>
+<figure><img src="../../assets/img/hills_concept-lg.jpg" alt="Concept, a target for the look and not the game: rolling hills, a river in its valley, a village on the slope." loading="lazy"><figcaption>Concept, a target for the look and not the game: rolling hills, a river in its valley, a village on the slope.</figcaption></figure>
+<p>What the design sets:</p>
+<ul><li><b>A height field over the whole map</b>, made with the map from its seed. Every map stays mirrored, so both sides get the same land.</li><li><b>A few real heights, the rest gentle.</b> Each map has a limited number of high features, from two to six by its size, so it looks like countryside and not a field of bumps.</li><li><b>The river lies in a valley.</b> Roads follow the land.</li><li><b>The railway runs at a steady height</b>: grades of at most 3 %, never buried in a hillside, and level stations. It comes down its own wide, shallow side valley.</li><li><b>Folds in the ground</b>: shallow gullies and hollows where infantry could hide.</li><li><b>The choice at battle setup</b>: Flat, or hills at Low, Medium or High. <b>Flat stays the default</b>, and a Flat map is exactly the game of today.</li></ul>
+<h2>What is built</h2>
+<p>The land generator and the land drawn in the game are <b>built</b>, on the development branch. Roads, fields, the railway, the river, its bridges and the trees all sit on the land.</p>
+<p>From the high camera, hills are hard to read: the camera looks straight down at them. So the ground is shaded like a relief map, with light and shadow from the sun, darker hollows and valleys.</p>
+<figure><img src="../../assets/img/hills_whole_map-lg.jpg" alt="A map with High hills, with the camera zoomed all the way out. The grey squares are villages: their houses are hidden until they are fitted to the slopes." loading="lazy"><figcaption>A map with High hills, with the camera zoomed all the way out. The grey squares are villages: their houses are hidden until they are fitted to the slopes.</figcaption></figure>
+<p>Two things were checked on purpose. <b>A battle on a Flat map gives exactly the same result as before</b>, move for move. And hills cost some frame rate for now. Making them cheaper is a later job.</p>
+<h2>What is in work</h2>
+<ul><li><b>A first test build with hills</b> is being put together for the testers. In it the hills are scenery: climbing a slope and seeing over a crest do not change anything yet. Those rules come in a later build. There is no date yet.</li><li><b>Houses fitted to the slopes.</b> Each building stands level on its own floor, cut into the hill. Where the hill stands against a wall, that wall is blank, the door is on the low side, and there is no earth in the rooms.</li><li><b>Moving and seeing on slopes</b>: how men and vehicles climb, and how a crest hides what is behind it.</li><li><b>Woods, crops and the gullies dressed</b> on the slopes.</li></ul>
+<h2>A shovel for every man</h2>
+<p>Digging in is a big part of the game, so the men should have something to dig with. Every nation gets its own historic entrenching tool:</p>
+<ul><li><b>USA</b>: the M1943 folding shovel</li><li><b>United Kingdom</b>: the 1937 pattern pick-mattock</li><li><b>Soviet Union</b>: the small infantry spade</li><li><b>Germany</b>: the short straight spade</li><li><b>Japan</b>: the Type 98 small shovel</li><li><b>Italy</b>: the vanghetta</li><li><b>Hungary</b>: the 36M infantry spade</li></ul>
+<figure><img src="../../assets/img/shovels_concept-lg.jpg" alt="Concept: the seven tools as concept pictures, not the game." loading="lazy"><figcaption>Concept: the seven tools as concept pictures, not the game.</figcaption></figure>
+<p>Concept pictures and 3D models of all seven exist, and so do the small versions made for the game. <b>None of them is in the game yet.</b></p>
+<h2>What is planned</h2>
+<ul><li><b>Trenches and foxholes sunk into the ground</b>, with the earth heaped beside them, instead of standing on top of it.</li><li><b>Digging with the shovel.</b> Every soldier carries his tool, and a man who digs puts his rifle down and uses it.</li></ul>
+<h2>When you can play it</h2>
+<p>Hills come first in a test build, and test builds are posted in the <a href="https://discord.gg/7SDqVMBS3U">Discord</a>. That is also the place to say whether you want Low, Medium or High.</p>
+</article>
+</main>
+<footer class="site-foot">
+  <div class="site-wrap">
+    <div class="cols">
+      <a class="brand" href="../../">FRONTS <span>1944</span></a>
+      <ul>
+        <li><a href="https://discord.gg/7SDqVMBS3U">Join the testers on Discord</a></li>
+        <li>Steam page: coming soon</li>
+      </ul>
+      <ul>
+        <li><a href="../../roadmap/">Roadmap</a></li>
+        <li><a href="../../devlog/">Devlog</a></li>
+      </ul>
+    </div>
+    <p class="fine">FRONTS 1944 is made by one developer in Hungary. Pictures marked <i>Concept</i> are generated targets for the look and are not the game; every other picture is the game's own frame.</p>
+    <p class="fine">&copy; 2026 FRONTS 1944</p>
+  </div>
+</footer>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "ff51d818e7234ed8af09445e21117fa3"}'></script>
+</body>
+</html>
