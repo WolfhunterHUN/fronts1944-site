@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Dug in – FRONTS 1944 devlog</title>
+<meta name="description" content="Six test builds in two days. Hills are in the testers&#x27; hands, trenches and foxholes are real holes with the men down in them, tanks keep to the target you gave them, house fights are tidier, and Hungary gets the Turán III.">
+<link rel="canonical" href="https://fronts1944.com/devlog/2026-12-20-dug-in/">
+<meta property="og:title" content="Dug in – FRONTS 1944 devlog">
+<meta property="og:description" content="Six test builds in two days. Hills are in the testers&#x27; hands, trenches and foxholes are real holes with the men down in them, tanks keep to the target you gave them, house fights are tidier, and Hungary gets the Turán III.">
+<meta property="og:image" content="https://fronts1944.com/assets/img/social-card.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../assets/icon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/chrome.css?v=20261128b">
+<link rel="stylesheet" href="../../assets/site.css?v=20261128b">
+<style>
+.post { max-width: 792px; margin: 0 auto; padding-top: 48px; padding-bottom: 72px; }
+.post h1 { font-size: clamp(40px, 7vw, 68px); line-height: .98; margin: 8px 0 18px; }
+.post .hero { margin: 0 0 28px; }
+.post h2 { font-size: clamp(28px, 4.5vw, 38px); margin: 34px 0 10px; }
+.post h3 { margin: 26px 0 6px; }
+.post p, .post li { font-size: 19px; }
+.post ul { padding-left: 22px; display: grid; gap: 6px; }
+.post li::marker { color: var(--olive); }
+.post figure { margin: 26px 0; }
+.post figure img { border: 2px solid var(--ink); box-shadow: 5px 6px 0 var(--shade); width: 100%; height: auto; }
+.post figcaption { font: 400 13px/1.4 var(--type); color: var(--ink-soft); margin-top: 10px; letter-spacing: .03em; }
+.post a { color: var(--own); }
+.back { font: 600 15px/1 var(--body); letter-spacing: .08em; text-transform: uppercase; }
+.posts { display: grid; gap: 22px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); margin-top: 26px; }
+.posts a.card { text-decoration: none; color: inherit; display: block; }
+.posts .when { font: 400 13px/1 var(--type); letter-spacing: .08em; color: var(--ink-soft); }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<header class="site-top">
+  <div class="site-wrap">
+    <a class="brand" href="../../">FRONTS <span>1944</span></a>
+    <nav class="nav" aria-label="Site">
+      <a href="../../#game" class="wide">The game</a>
+      <a href="../../roadmap/">Roadmap</a>
+      <a href="../../devlog/" aria-current="page">Devlog</a>
+      <a href="https://discord.gg/7SDqVMBS3U" class="play">Discord</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<article class="post wrap">
+<a class="back" href="../">&larr; All posts</a>
+<div class="eyebrow" style="margin-top:22px">Devlog &middot; 20 December 2026</div>
+<h1>Dug in</h1>
+<figure class="hero"><img src="../../assets/img/dugin_trench-lg.jpg" alt=""></figure>
+<p>The last post promised a first test build with hills and said there was no date. It came the same day. Since then there have been six test builds, <b>14 to 19</b>, and this post is what is in them: what is new, what was fixed after the testers played, and what is still wrong.</p>
+<p>The picture at the top is test build 19's own frame: a trench that is a hole in the ground, lined with planks, sandbags on both edges, seven men up with their rifles over the bags.</p>
+<h2>Hills you can pick</h2>
+<p><b>Test build 14</b> (19 December) is the first with hills. The battle setup has a new row, <b>Ground</b>: Flat, Low, Medium or High. Flat is picked at first, and a battle on a Flat map gave exactly the same result as build 13, move for move. Two copies of the build played together on a Medium map for seven minutes of battle time and stayed in step at every one of the 401 moments compared.</p>
+<p>Houses stand level on their own floors, with no earth in the rooms. The railway and the roads lie on the land.</p>
+<p><b>Test build 15</b> (19 December) put on the land what build 14 still drew at the old flat level:</p>
+<ul><li>the supply train stands on its rails with every wheel showing (in 14 it was sunk into the bed)</li><li>the airfield's hangars stand on the land</li><li>parachutists land on the ground (in 14 they landed under it and popped up later)</li><li>the green preview of a work you are placing lies on the slope</li></ul>
+<figure><img src="../../assets/img/dugin_train-lg.jpg" alt="Test build 15, High hills: the supply train on its rails. Still wrong: the brook runs under the track with no culvert." loading="lazy"><figcaption>Test build 15, High hills: the supply train on its rails. Still wrong: the brook runs under the track with no culvert.</figcaption></figure>
+<p><b>Test build 16</b> (20 December) gave every building a level apron and the larger ones a level yard, closed the open triangle under every pitched roof, rooted trees and bushes in the slopes and put stones on steep ground.</p>
+<figure><img src="../../assets/img/dugin_village-lg.jpg" alt="Test build 16, Medium hills: houses on level ground, the complex on its cobbled square, the airfield&#x27;s hangars." loading="lazy"><figcaption>Test build 16, Medium hills: houses on level ground, the complex on its cobbled square, the airfield's hangars.</figcaption></figure>
+<p>In all of these builds hills are still scenery. <b>Climbing a slope and seeing over a crest change nothing yet.</b> The rules for moving on slopes are built on their own branch and are not in a test build.</p>
+<h2>Holes in the ground</h2>
+<p>The last post listed trenches sunk into the ground under "planned". They are in.</p>
+<p>From <b>build 16</b>, foxholes, trenches, machine-gun nests, command posts, gun pits and a dug-in vehicle's scrape are real holes in the 3D look, on Flat and on hills, with the men down in them.</p>
+<p>It took three more builds to make it look right:</p>
+<ul><li><b>Build 16</b>: the men stood in the trench with their rifles and eyes under the top of the bank. They fired and hit as before, but they did not look able to.</li><li><b>Build 17</b>: standing up, the men fire over the bank. Down to load, only the tops of their helmets show.</li><li><b>Build 18</b>: the machine-gunner fires over his front (his barrel was 12 cm under the edge, now about 12 cm over), the bazooka clears the bank, nobody is drawn inside a pit wall, and a dug-in halftrack sits sunk in the middle of its hole.</li><li><b>Build 19</b>: the works are dressed: sandbags on the trench edges, plank lining, a ring of small bags round the foxhole, logs over the command post's doorway. The machine-gun nest is open, so you can see its two-man crew and the gun.</li></ul>
+<figure><img src="../../assets/img/dugin_mg_nest-lg.jpg" alt="Test build 19, Medium hills: the open machine-gun nest with its crew." loading="lazy"><figcaption>Test build 19, Medium hills: the open machine-gun nest with its crew.</figcaption></figure>
+<p>All of this is a look only. No battle rule changed with it.</p>
+<h2>Fixed after the play-tests</h2>
+<p><b>A tank keeps to the tank you ordered it onto</b> (build 16). A tester's note on build 15 was that a tank told to attack one enemy tank still fired at other things when it lost sight of it. Now a tank ordered onto an enemy tank or gun keeps its gun on the place where the target was last seen, and fires the moment it comes out. In the test, a Sherman's target drove into smoke; the Sherman fired 0.2 seconds after it came out, five rounds, all at it.</p>
+<figure><img src="../../assets/img/dugin_watching-lg.jpg" alt="Test build 16, the test battle: the unit card reads &quot;Watching for the Panzerkampfwagen IV Ausf. H&quot;, the gun stays on the smoke." loading="lazy"><figcaption>Test build 16, the test battle: the unit card reads "Watching for the Panzerkampfwagen IV Ausf. H", the gun stays on the smoke.</figcaption></figure>
+<p><b>House fights</b> (build 18), from the play-test of 19 December:</p>
+<ul><li>men storming a house go after the last enemy still inside</li><li>nobody stands in the outer wall at the foot of the stairs any more</li><li>men who fall inside fall into the room</li><li>men inside are pushed apart, so they stand less inside one another</li></ul>
+<h2>New for Hungary: the Turán III</h2>
+<p><b>Build 19</b> adds two Hungarian tanks: the <b>43M Turán III</b> prototype and the <b>44M Turán III</b> with turret and hull skirts. The arsenal now counts 307 armoured vehicles. All eight Hungarian vehicles that have a 3D model are drawn as models.</p>
+<figure><img src="../../assets/img/dugin_hungarians-lg.jpg" alt="Test build 19: the Hungarian vehicles with a model, both Turán III among them." loading="lazy"><figcaption>Test build 19: the Hungarian vehicles with a model, both Turán III among them.</figcaption></figure>
+<p>The Turán III models are a first version, and it failed its own review: the turret side is flecked, the road wheels are angular, and the barrel does not slide back when it fires. They will be redone.</p>
+<h2>Still wrong in build 19</h2>
+<ul><li><b>Trenches on a steep slope.</b> On High hills the rifles still only just clear the sandbags or dip under them, in half of the measured moments.</li><li><b>Small rooms.</b> In a one-room cottage with eleven men inside, they still stand packed into one another by the door.</li><li><b>A dug-in vehicle on hills</b> keeps its old flat scrape, so its earth mound stands off the slope as a thin wall.</li><li><b>The works are plain beside their concept pictures</b>: the trench is straight, with no zigzag, steps or duckboards; the foxhole is square.</li><li><b>The battle setup</b>: the Railway button "Network (1+)" is cut off.</li><li><b>Hills cost frame rate</b>, as in the last post.</li></ul>
+<h2>One practical note</h2>
+<p>Each of these builds plays online only with the same build. Build 18 and build 19 refuse each other, because the rules changed between them.</p>
+<h2>Where to get it</h2>
+<p>Test builds are posted in the <a href="https://discord.gg/7SDqVMBS3U">Discord</a>. If you play one on hills, say which you picked, Low, Medium or High, and what looked wrong.</p>
+</article>
+</main>
+<footer class="site-foot">
+  <div class="site-wrap">
+    <div class="cols">
+      <a class="brand" href="../../">FRONTS <span>1944</span></a>
+      <ul>
+        <li><a href="https://discord.gg/7SDqVMBS3U">Join the testers on Discord</a></li>
+        <li>Steam page: coming soon</li>
+      </ul>
+      <ul>
+        <li><a href="../../roadmap/">Roadmap</a></li>
+        <li><a href="../../devlog/">Devlog</a></li>
+      </ul>
+    </div>
+    <p class="fine">FRONTS 1944 is made by one developer in Hungary. Pictures marked <i>Concept</i> are generated targets for the look and are not the game; every other picture is the game's own frame.</p>
+    <p class="fine">&copy; 2026 FRONTS 1944</p>
+  </div>
+</footer>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "ff51d818e7234ed8af09445e21117fa3"}'></script>
+</body>
+</html>
