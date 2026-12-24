@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>A place for every man – FRONTS 1944 devlog</title>
+<meta name="description" content="Five test builds since the last post, 20 to 24. Squads fill a trench before anyone stands outside it, machine-gun fire stops an advance, a squad can lengthen its own trench, and guns have real magazines. Also what is still wrong.">
+<link rel="canonical" href="https://fronts1944.com/devlog/2026-12-24-a-place-for-every-man/">
+<meta property="og:title" content="A place for every man – FRONTS 1944 devlog">
+<meta property="og:description" content="Five test builds since the last post, 20 to 24. Squads fill a trench before anyone stands outside it, machine-gun fire stops an advance, a squad can lengthen its own trench, and guns have real magazines. Also what is still wrong.">
+<meta property="og:image" content="https://fronts1944.com/assets/img/social-card.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../assets/icon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/chrome.css?v=20261128b">
+<link rel="stylesheet" href="../../assets/site.css?v=20261128b">
+<style>
+.post { max-width: 792px; margin: 0 auto; padding-top: 48px; padding-bottom: 72px; }
+.post h1 { font-size: clamp(40px, 7vw, 68px); line-height: .98; margin: 8px 0 18px; }
+.post .hero { margin: 0 0 28px; }
+.post h2 { font-size: clamp(28px, 4.5vw, 38px); margin: 34px 0 10px; }
+.post h3 { margin: 26px 0 6px; }
+.post p, .post li { font-size: 19px; }
+.post ul { padding-left: 22px; display: grid; gap: 6px; }
+.post li::marker { color: var(--olive); }
+.post figure { margin: 26px 0; }
+.post figure img { border: 2px solid var(--ink); box-shadow: 5px 6px 0 var(--shade); width: 100%; height: auto; }
+.post figcaption { font: 400 13px/1.4 var(--type); color: var(--ink-soft); margin-top: 10px; letter-spacing: .03em; }
+.post a { color: var(--own); }
+.back { font: 600 15px/1 var(--body); letter-spacing: .08em; text-transform: uppercase; }
+.posts { display: grid; gap: 22px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); margin-top: 26px; }
+.posts a.card { text-decoration: none; color: inherit; display: block; }
+.posts .when { font: 400 13px/1 var(--type); letter-spacing: .08em; color: var(--ink-soft); }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<header class="site-top">
+  <div class="site-wrap">
+    <a class="brand" href="../../">FRONTS <span>1944</span></a>
+    <nav class="nav" aria-label="Site">
+      <a href="../../#game" class="wide">The game</a>
+      <a href="../../roadmap/">Roadmap</a>
+      <a href="../../devlog/" aria-current="page">Devlog</a>
+      <a href="https://discord.gg/7SDqVMBS3U" class="play">Discord</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<article class="post wrap">
+<a class="back" href="../">&larr; All posts</a>
+<div class="eyebrow" style="margin-top:22px">Devlog &middot; 24 December 2026</div>
+<h1>A place for every man</h1>
+<figure class="hero"><img src="../../assets/img/place_trench-lg.jpg" alt=""></figure>
+<p>The last post ended at test build 19. This one covers builds <b>20 to 24</b>, from 21 to 24 December. Build 23 holds the first answers to a play-test on 22 December, and build 24 the bigger ones.</p>
+<p><b>Nobody has played build 24 by hand yet.</b> The numbers in this post come from staged tests and from battles the computer played against itself, mostly one run each.</p>
+<p>The picture at the top is build 24, staged: a British squad at a short trench. Five men have a place in it, and the three left over wait behind it. The test holds everybody in the aiming pose: nobody is firing, and the men behind are not shooting through their mates.</p>
+<h2>New</h2>
+<p><b>A place for every man</b> (build 24). A squad on Hold now fills every free place in a trench, foxhole, machine-gun nest or wall first. Men left over wait behind the work (at a wall, beside its two ends first), and when a man in it falls, one of them takes his place. In a staged test of 52 cases, 84 men stood on a bank or in front of their cover under the old rule. Under the new one, none did.</p>
+<figure><img src="../../assets/img/place_ba-lg.jpg" alt="Twelve men, a trench with seven places. Before: four stand on the front bank and one on the rear one. After: five wait behind it. The frames are from an earlier developer build, which draws the men without a place with empty hands and their arms held out. In build 24 a waiting man carries his rifle." loading="lazy"><figcaption>Twelve men, a trench with seven places. Before: four stand on the front bank and one on the rear one. After: five wait behind it. The frames are from an earlier developer build, which draws the men without a place with empty hands and their arms held out. In build 24 a waiting man carries his rifle.</figcaption></figure>
+<p><b>Lengthen a trench</b> (build 24). Select infantry sitting in a finished trench and press <b>Lengthen</b> on their card, or right-click the trench. It costs 1 supply a place and needs no engineers. A squad on Hold with a man left over digs the missing places by itself and tells you the price. If everybody already has a place, your order digs four more, and the four men nearest that end climb out to dig them. The digging they do by themselves can be switched off: Dispatches, Standing orders, the last row.</p>
+<figure><img src="../../assets/img/place_lengthen-lg.jpg" alt="Build 24: a squad of eight in a trench with seven places digs two more by itself, for 2 supplies. Still wrong: a plank wall is left standing across the pit where the pieces meet. The dashed box with the arrow is only the mark of the squad&#x27;s order." loading="lazy"><figcaption>Build 24: a squad of eight in a trench with seven places digs two more by itself, for 2 supplies. Still wrong: a plank wall is left standing across the pit where the pieces meet. The dashed box with the arrow is only the mark of the squad's order.</figcaption></figure>
+<p><b>A new weapon hold</b> (build 24, a look only). The hands sit apart on the rifle, the body is turned to the target, the arms are a little longer, and in a trench the gun lies over the sandbags. <b>F12</b> flips between the new and the old look while you play. From behind, in a trench, you will hardly see the difference. Look from the front or the side, at men in the open.</p>
+<p><b>Man the MG nest</b> (build 23). Right-click a finished nest with a machine-gun team selected, and the gunner and his assistant take its two places.</p>
+<p><b>Real places</b> (builds 20 and 21). A battle is set in one of ten areas of 1944, among them Saint-Lô, Bastogne, Arnhem, Debrecen and Cassino. Objectives, stations and bridges carry real names from there, and the setup screen says where you are. The names are real; the maps are not copies of the real ground.</p>
+<p><b>A pause button</b> (build 22) on the top bar. The P key did this before. While paused you can move the camera and give orders. Single player only.</p>
+<h2>Changed rules</h2>
+<p><b>Fire pins</b> (build 24). A squad walking at a machine gun first slows down (<b>UNDER FIRE</b>), then stops and will not advance (<b>PINNED</b>). The card says what helps: smoke, killing the gun, or falling back. In our test a squad used to walk right onto the gun, 20 times out of 20. Now it never did, in 20 tries.</p>
+<figure><img src="../../assets/img/place_pinned-lg.jpg" alt="Build 24: a pinned squad, with the red mark and the advice on its card. The enemy gun is outside the picture. The men stand upright because the game has no lying-down pose yet." loading="lazy"><figcaption>Build 24: a pinned squad, with the red mark and the advice on its card. The enemy gun is outside the picture. The men stand upright because the game has no lying-down pose yet.</figcaption></figure>
+<p><b>Losses break a squad, not noise</b> (builds 23 and 24). Fire alone shakes a squad but no longer breaks it. It breaks when men die.</p>
+<p><b>Hold fast</b> (build 24). A squad on Hold in a trench, foxhole, nest or pillbox does not break. Under heavy fire it goes <b>HEADS DOWN</b> and fires at half rate. It ends when the work is destroyed, too few men are left in it, or the ammunition and grenades are gone.</p>
+<p><b>Fall back is short</b> (build 24). <b>F</b> takes a squad back 25 metres at a time, to the first cover out of the fire. The long walk is still there: "Fall back to HQ" on the right-click menu.</p>
+<p><b>Guns run out</b> (build 23). Every towed gun, anti-aircraft gun and anti-aircraft vehicle has a real magazine, and in a normal battle yours fill only near supply: an HQ, a stocked warehouse or a linked command post.</p>
+<p><b>Artillery fires slower</b> (build 23). A 10.5 cm howitzer reloads in 10 seconds instead of 6, and the pauses between automatic barrages are longer. By our arithmetic that is about a third of the old fire.</p>
+<p><b>Cheaper works, softer losses</b> (build 23):</p>
+<ul><li>a piece of trench costs 10 supplies instead of 25</li><li>a command post costs 80 instead of 120, and it now works as a forward ammunition point</li><li>bombs do half damage to earthworks</li><li>when a house collapses on a command post, workshop or warehouse, half its price comes back</li></ul>
+<p><b>Tanks against infantry</b> (builds 23 and 24). A tank's machine guns reach 34 metres instead of 26 and hit harder. Against men in houses the old numbers stand. The guns now have belts, which refill quickly only near supply. Men who are dug in count double when a squad decides whether to attack.</p>
+<h2>Fixed</h2>
+<ul><li><b>The hold line.</b> A line drawn with the right button could leave your men facing away from the enemy. Now they face him.</li><li><b>Thousands of shots.</b> A tester's 40 mm gun showed more than 3,000 shots left. That was never a stock in the gun: the card divided the whole side's munitions by the price of one shot. It now shows the gun's own magazine.</li><li><b>The range view.</b> On hills the rings under <b>R</b> were drawn at the old flat level, up to 9 metres away from a mortar on high ground. Now they lie on the land, move with the unit and use the battle's own numbers. A mortar also shows how far its shells can scatter.</li><li><b>The last man in a house</b> holds out for less long. Your men go in after him through the doorways, also on the top floor of a tall house.</li><li><b>On a slope</b>, men in a trench fire over the bank. The last post listed that as wrong.</li><li><b>Hills.</b> Houses stand on even grass banks, a vehicle dug in on a slope lies in the slope, and the golden high ground is now green, with a pale yellow tint left on some slopes.</li></ul>
+<figure><img src="../../assets/img/place_ranges-lg.jpg" alt="Build 24: R held for a Sherman, zoomed far out. The dashed ring is for men in houses." loading="lazy"><figcaption>Build 24: R held for a Sherman, zoomed far out. The dashed ring is for men in houses.</figcaption></figure>
+<figure><img src="../../assets/img/place_village-lg.jpg" alt="Build 21, High hills: houses on even grass banks. Still wrong: the shaded slope at the right looks khaki, not green." loading="lazy"><figcaption>Build 21, High hills: houses on even grass banks. Still wrong: the shaded slope at the right looks khaki, not green.</figcaption></figure>
+<h2>Still wrong in build 24</h2>
+<ul><li><b>Fire does not open a held trench.</b> Machine gun, bombs and smoke, then an assault: the line fell in 0 of 15 staged tries, and the attackers lost 30 to 60 percent. The game's own help page (F1) says this is how a line is opened. That page is wrong.</li><li><b>Fall back can do nothing.</b> When the way home leads through the fire, the squad stays where it is. That happened in 3 of 10 staged tries.</li><li><b>Pinned men stand upright.</b> There is no lying-down pose yet. Men waiting behind a full trench stand too, and they are not in cover.</li><li><b>Not every man is where he should be.</b> A man can still take cover in front of his squad's own trench, or stand 6 metres away from his squad.</li><li><b>HEADS DOWN does not show on the men</b>, only on the card and the mark.</li><li><b>A lengthened trench</b> has a plank wall across the pit at the joint.</li><li><b>The Hungarian machine gun's</b> magazine goes through the gunner's forearm.</li><li><b>Hills are still scenery.</b> A slope slows nobody and a crest hides nothing. They also cost frame rate, on High a window can still face earth, and on a few maps vehicles cannot reach an objective.</li><li><b>The online lobby server has not been updated.</b> If the host's link drops in a battle played through the lobby, the battle still ends for everybody.</li></ul>
+<p><b>Asked for, not in:</b> men riding in halftracks, a supply lorry, and a model for the flamethrower.</p>
+<h2>What we would like you to try</h2>
+<ul><li>Walk a squad at a set machine gun. Do you see why it stops, and what gets it moving again?</li><li>Press F with that squad, from several places. How often does nothing happen?</li><li>Lengthen a trench again and again towards a house the enemy holds. Nothing limits that today, and nobody has tried it. Does it make the house too easy to take?</li><li>Storm a held house. Is it easier or harder than before? We have not been able to prove that it is no easier.</li><li>Press F12 close to your men, in the open and from the front or the side. Which weapon hold do you like better?</li></ul>
+<h2>Where to get it</h2>
+<p>Test builds are posted in the <a href="https://discord.gg/7SDqVMBS3U">Discord</a>. Build 24 goes up in #test-builds when it is ready to hand out. Each build plays online only with the same build, so 24 cannot join 23.</p>
+</article>
+</main>
+<footer class="site-foot">
+  <div class="site-wrap">
+    <div class="cols">
+      <a class="brand" href="../../">FRONTS <span>1944</span></a>
+      <ul>
+        <li><a href="https://discord.gg/7SDqVMBS3U">Join the testers on Discord</a></li>
+        <li>Steam page: coming soon</li>
+      </ul>
+      <ul>
+        <li><a href="../../roadmap/">Roadmap</a></li>
+        <li><a href="../../devlog/">Devlog</a></li>
+      </ul>
+    </div>
+    <p class="fine">FRONTS 1944 is made by one developer in Hungary. Pictures marked <i>Concept</i> are generated targets for the look and are not the game; every other picture is the game's own frame.</p>
+    <p class="fine">&copy; 2026 FRONTS 1944</p>
+  </div>
+</footer>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "ff51d818e7234ed8af09445e21117fa3"}'></script>
+</body>
+</html>
